@@ -12,7 +12,7 @@
 //           save in the site's stable selector settings. Off by default: the auditor sees it (legacy selectors,
 //           snippets), so harness runs with it on aren't comparable to runs without it.
 window.LAB_CONFIG = {
-  defaults: { seed: null, seedMode: 'load', off: [], presets: true, siteAttr: false },
+  defaults: { seed: null, seedMode: 'load', off: [], presets: true, siteAttr: true },
   pages: {
     // Ambiguity recipe (README): scan 1 seed 'one'; scan 2 seed 'two'; scan 3 seed 'two' + swap true.
     twins: { seed: 'one', swap: false },
