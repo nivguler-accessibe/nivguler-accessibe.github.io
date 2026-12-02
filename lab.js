@@ -25,7 +25,8 @@
  *   <template data-repeat="count">  repeated N times (a number, or an option name); {i} is the index
  * Elements that already have a class or an id also get a random data-* attribute every third element.
  * Every element gets data-aflw-lab="<page>-<n>" first: a fixed identity for the local harness (accessFlow repo,
- * scripts/stable-selector-harness).
+ * scripts/stable-selector-harness). With siteAttr on, it also gets data-stable-selector with the same value: a site's
+ * own stable attribute, for testing the stable selector builder with the site's attribute names.
  */
 (function () {
   'use strict';
@@ -43,6 +44,7 @@
   if (params.has('count')) opts.count = Number(params.get('count'));
   if (params.has('device')) opts.deviceMove = params.get('device');
   if (params.has('presets')) opts.presets = params.get('presets') !== '0';
+  if (params.has('site-attr')) opts.siteAttr = params.get('site-attr') === '1';
 
   var off = {};
   (opts.off || []).concat((params.get('off') || '').split(',')).forEach(function (c) {
@@ -228,9 +230,12 @@
 
   // Ground truth for the local harness: one id per element, set before anything churns, so it's the same on every
   // seed and both devices. The auditor and both selector builders ignore data-aflw-* attributes.
+  // siteAttr: the same id as data-stable-selector, which the auditor does see (legacy selectors, snippets).
   function tagLabIds() {
     document.body.querySelectorAll('*').forEach(function (el, i) {
-      if (!el.closest('template')) el.setAttribute('data-aflw-lab', page + '-' + i);
+      if (el.closest('template')) return;
+      el.setAttribute('data-aflw-lab', page + '-' + i);
+      if (opts.siteAttr) el.setAttribute('data-stable-selector', page + '-' + i);
     });
   }
 
@@ -346,7 +351,8 @@
     badge.className = 'lab-badge';
     badge.setAttribute('data-qa', 'lab-badge');
     var frozen = Object.keys(off);
-    badge.textContent = 'lab page "' + page + '" · seed ' + seed + (frozen.length ? ' · frozen: ' + frozen.join(',') : '');
+    badge.textContent = 'lab page "' + page + '" · seed ' + seed + (frozen.length ? ' · frozen: ' + frozen.join(',') : '') +
+      (opts.siteAttr ? ' · site-attr' : '');
     document.body.appendChild(badge);
   }
 

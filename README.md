@@ -69,6 +69,11 @@ The accessFlow repo's `scripts/stable-selector-harness` runs the auditor against
 findings across seeds, `lab.js` gives every element `data-aflw-lab="<page>-<n>"` before anything churns. The auditor
 and both selector builders ignore `data-aflw-*`, so the attribute changes no selector.
 
+`siteAttr` (config, or `?site-attr=1` in the browser) also gives every element `data-stable-selector` with the same
+value: a stable attribute of the site's own, to save in the site's stable selector settings and test the builder with
+it. It's off by default. Unlike `data-aflw-*`, the auditor sees it (legacy selectors of classless elements, snippets),
+so harness runs with it on aren't comparable to runs without it.
+
 ### Recipes
 
 **Match after churn (steps 1 and 3).** Scan, then scan again. With the default random seed every legacy selector on

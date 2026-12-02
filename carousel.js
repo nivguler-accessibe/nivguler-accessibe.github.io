@@ -44,6 +44,7 @@
     var copy = el.cloneNode(true);
     [copy].concat(Array.prototype.slice.call(copy.querySelectorAll('*'))).forEach(function (node) {
       node.removeAttribute('data-aflw-lab');
+      node.removeAttribute('data-stable-selector');
       node.removeAttribute('id');
     });
     if (classes) classes.split(' ').forEach(function (c) { copy.classList.add(c); });
