@@ -21,5 +21,9 @@ window.LAB_CONFIG = {
     sneaky: { presets: false },
     // A template update: only the Shopify template and section-group ids change between loads.
     shopify: { off: ['hash', 'state', 'ids', 'attrs', 'vue', 'angular', 'wrap'] },
+    // Recurring split (AC-3379): same body and seed → one legacy selector on every split page. Scan, then change the
+    // seed on all of them (and add split-c): the old pages continue by stable, split-c gets the new legacy selector.
+    'split-a': { seed: 'one', siteAttr: false, off: ['state', 'ids', 'attrs', 'wrap'] },
+    'split-b': { seed: 'one', siteAttr: false, off: ['state', 'ids', 'attrs', 'wrap'] },
   },
 };
