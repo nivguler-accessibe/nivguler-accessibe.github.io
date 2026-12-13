@@ -23,8 +23,8 @@ window.LAB_CONFIG = {
     shopify: { off: ['hash', 'state', 'ids', 'attrs', 'vue', 'angular', 'wrap'] },
     // Recurring split (AC-3379): same body and seed → one legacy selector on every split page. Scan, then change the
     // seed on all of them (and add split-c): the old pages continue by stable, split-c gets the new legacy selector.
-    'split-a': { seed: 'three', siteAttr: false, off: ['state', 'ids', 'attrs', 'wrap'] },
-    'split-b': { seed: 'three', siteAttr: false, off: ['state', 'ids', 'attrs', 'wrap'] },
-    'split-c': { seed: 'three', siteAttr: false, off: ['state', 'ids', 'attrs', 'wrap'] },
+    'split-a': { seed: 'four', siteAttr: false, off: ['state', 'ids', 'attrs', 'wrap'] },
+    'split-b': { seed: 'four', siteAttr: false, off: ['state', 'ids', 'attrs', 'wrap'] },
+    'split-c': { seed: 'four', siteAttr: false, off: ['state', 'ids', 'attrs', 'wrap'] },
   },
 };
